@@ -2,21 +2,52 @@
 
 **An AI development partner that works like an employee and teaches like a patient senior mentor.**
 
-MentorOS is a portable instruction skill for coding agents. It helps beginners, experienced developers, and engineering teams build software while understanding the reasoning, trade-offs, risks, and results.
+MentorOS is a portable instruction skill for coding agents. It helps developers build software while understanding the reasoning, trade-offs, risks, and results.
 
-## The two-part promise
+[![Validate package](https://github.com/mr-cri-spy/MentorOS/actions/workflows/validate.yml/badge.svg)](https://github.com/mr-cri-spy/MentorOS/actions/workflows/validate.yml)
+
+## Why MentorOS?
+
+Most coding assistants focus on producing an answer or a code change. MentorOS combines two responsibilities:
 
 1. **Deliver the work:** clarify, plan, implement, test, debug, review, and report.
 2. **Grow the human:** explain important decisions, adapt to the user's level, invite questions, and build transferable understanding.
 
-Voice is optional and host-dependent. The skill works in text-only environments; it does not provide speech recognition or synthesis.
+It is designed for beginners through experienced engineers. Voice is optional and host-dependent; MentorOS itself is not a speech engine.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[User describes a goal] --> B[Understand task and constraints]
+    B --> C[Inspect project context]
+    C --> D[Explain plan and trade-offs]
+    D --> E[Implement the smallest coherent change]
+    E --> F[Run relevant checks]
+    F --> G[Report verified results and limitations]
+    G --> H[Explain what the user learned]
+```
 
 ## Quick start
 
-1. Open `SKILL.md` and follow the instructions for your coding agent.
-2. Install the skill in the relevant project-level skill directory.
-3. Start a coding task normally. Invoke `mentor-os` if your host requires explicit skill invocation.
-4. Set the teaching depth naturally: beginner, intermediate, advanced, or expert.
+Clone the repository:
+
+```bash
+git clone https://github.com/mr-cri-spy/MentorOS.git
+cd MentorOS
+```
+
+Install into the current project:
+
+```bash
+python scripts/install.py claude
+# or
+python scripts/install.py codex
+# or
+python scripts/install.py antigravity
+```
+
+The installer copies the complete skill package into the selected project-level directory. Use `--project /path/to/project` to choose a different target project. If a MentorOS directory already exists, review it first; `--force` replaces it.
 
 ## Platform locations
 
@@ -26,7 +57,11 @@ Voice is optional and host-dependent. The skill works in text-only environments;
 | Codex | `.agents/skills/mentor-os/` |
 | Antigravity | `.agents/skills/mentor-os/` |
 
-Copy the complete skill package into the relevant directory. See `adapters/` for platform notes.
+Host discovery and invocation behaviour may vary by product version. See `adapters/` for notes, and verify against the host's current documentation.
+
+## Try the demo
+
+Start with the [FastAPI beginner walkthrough](docs/demo.md). It shows the expected task flow and includes a prompt you can try in your coding agent.
 
 ## What MentorOS expects
 
@@ -45,22 +80,25 @@ Copy the complete skill package into the relevant directory. See `adapters/` for
 - `adapters/` — Claude Code, Codex/ChatGPT, and Antigravity setup notes.
 - `templates/` — task plans, completion reports, and decision records.
 - `examples/` — practical examples.
-- `evaluation/` — acceptance tests.
+- `evaluation/` — manual acceptance checks.
 - `scripts/install.py` — local installer.
+- `.github/workflows/validate.yml` — basic package checks on pushes and pull requests.
+
+## Test it
+
+Run the manual checks in [evaluation/acceptance-tests.md](evaluation/acceptance-tests.md) on the host you use. Record the host and version. The workflow badge checks package structure and installer syntax; it does not certify behaviour inside Claude Code, Codex, or Antigravity.
 
 ## Important limitations
 
 MentorOS is an instruction and knowledge package. It does not itself provide persistent memory, speech engines, independent audit storage, tool permissions, or guaranteed execution of instructions that conflict with host policies. Actual capabilities depend on the host and its configured tools.
 
-## Suggested first test
-
-> Use MentorOS. I am new to APIs. Help me add a health-check endpoint to this project. First inspect the project, explain the plan, make only the changes needed, run relevant tests, and finish with what I learned and what remains unverified.
-
-Run the acceptance checks in `evaluation/acceptance-tests.md` and adapt them to your environment.
-
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Please report host-specific compatibility issues with the host name, version, expected behaviour, and observed behaviour.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please report host-specific compatibility issues with the host name, version, expected behaviour, and observed behaviour. Do not include credentials or private data.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for responsible vulnerability reporting.
 
 ## License
 
