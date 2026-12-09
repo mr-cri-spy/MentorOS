@@ -14,7 +14,7 @@
 
 ## Validation status
 
-The repository contents and required files have been checked through GitHub. The package workflow has been added, but no successful Actions run was returned at the time these notes were prepared.
+The repository contents and required files have been checked through GitHub. The GitHub Actions **Validate package** workflow completed successfully on the latest `main` commit (`a8278539579b2df6bd550f625436e6755fe65724`).
 
 Claude Code, Codex, and Antigravity runtime compatibility has not yet been independently smoke-tested. Do not describe this release as certified or fully tested across those hosts until those checks are completed.
 
