@@ -1,0 +1,28 @@
+name: Validate package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  package-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check installer syntax
+        run: python -m py_compile scripts/install.py
+      - name: Check required files
+        run: |
+          test -s SKILL.md
+          test -s README.md
+          test -s LICENSE
+          test -s evaluation/acceptance-tests.md
+      - name: Check skill metadata
+        run: |
+          grep -q '^name: mentor-os$' SKILL.md
+          grep -q '^description:' SKILL.md
