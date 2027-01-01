@@ -16,6 +16,8 @@ jobs:
           python-version: "3.x"
       - name: Check installer syntax
         run: python -m py_compile scripts/install.py
+      - name: Test installer in isolated projects
+        run: python -m unittest discover -s tests
       - name: Check required files
         run: |
           test -s SKILL.md

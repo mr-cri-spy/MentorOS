@@ -37,7 +37,7 @@ git clone https://github.com/mr-cri-spy/MentorOS.git
 cd MentorOS
 ```
 
-Install into the current project:
+Install into the checkout itself to try MentorOS here, or add `--project /path/to/project` to any command to install into your own project:
 
 ```bash
 python scripts/install.py claude
@@ -47,7 +47,7 @@ python scripts/install.py codex
 python scripts/install.py antigravity
 ```
 
-The installer copies the complete skill package into the selected project-level directory. Use `--project /path/to/project` to choose a different target project. If a MentorOS directory already exists, review it first; `--force` replaces it.
+The installer copies the skill and supporting resources, not the checkout’s other projects, host skill folders, or CI metadata. If a MentorOS directory already exists, review it first; `--force` replaces that directory. Run upgrades from the original checkout, not the installed skill itself.
 
 ## Platform locations
 
@@ -82,11 +82,11 @@ Start with the [FastAPI beginner walkthrough](docs/demo.md). It shows the expect
 - `examples/` — practical examples.
 - `evaluation/` — manual acceptance checks.
 - `scripts/install.py` — local installer.
-- `.github/workflows/validate.yml` — basic package checks on pushes and pull requests.
+- `.github/workflows/validate.yml` — checkout-only package and installation checks on pushes and pull requests.
 
 ## Test it
 
-Run the manual checks in [evaluation/acceptance-tests.md](evaluation/acceptance-tests.md) on the host you use. Record the host and version. The workflow badge checks package structure and installer syntax; it does not certify behaviour inside Claude Code, Codex, or Antigravity.
+Run the manual checks in [evaluation/acceptance-tests.md](evaluation/acceptance-tests.md) on the host you use. Record the host and version. The workflow badge checks package structure, installer syntax, and installation and upgrade regression tests; it does not certify behaviour inside Claude Code, Codex, or Antigravity.
 
 ## Important limitations
 
